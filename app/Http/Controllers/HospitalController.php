@@ -60,6 +60,6 @@ class HospitalController extends Controller
     public function destroy(Hospital $hospital)
     {
         $hospital->delete();
-        return redirect()->back()->with('success', 'Delete berhasil');
+        return response()->json(['success' => 'Delete berhasil']);
     }
 }

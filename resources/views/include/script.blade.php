@@ -46,26 +46,39 @@
     }
 
     function deleteForm(url) {
-        const form = document.createElement('form');
-        form.setAttribute('method', 'POST');
-        form.setAttribute('action', url);
-        form.style.display = 'hidden';
-
-        const csrf = document.createElement('input');
-        csrf.setAttribute('type', 'hidden');
-        csrf.setAttribute('name', '_token');
-        csrf.setAttribute('value', '{{ csrf_token() }}')
-
-        const method = document.createElement('input');
-        method.setAttribute('type', 'hidden');
-        method.setAttribute('name', '_method');
-        method.setAttribute('value', 'DELETE');
-
-        form.appendChild(csrf);
-        form.appendChild(method);
-        document.body.appendChild(form);
-
-        form.submit();
+        fetch(url, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: data.success,
+                    timer: 1500,
+                    showConfirmButton: false
+                });
+                setTimeout(() => location.reload(), 1500); // reload tabel setelah sukses
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Gagal',
+                    text: 'Terjadi kesalahan saat menghapus data.'
+                });
+            }
+        })
+        .catch(error => {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: error
+            });
+        });
     }
 </script>
 

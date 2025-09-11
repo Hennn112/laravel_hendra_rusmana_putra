@@ -14,6 +14,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', [PatientController::class, 'index'])->name('index');
     Route::prefix('patient/')->name('patient.')->group(function () {
         Route::get('/', [PatientController::class, 'index'])->name('index');
+        Route::get('filter', [PatientController::class, 'filter'])->name('filter');
         Route::get('form/{id?}', [PatientController::class, 'formOption'])->name('form');
         Route::post('/', [PatientController::class, 'store'])->name('store');
         Route::put('{patient}',[PatientController::class,'update'])->name('update');

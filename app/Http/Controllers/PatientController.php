@@ -15,7 +15,19 @@ class PatientController extends Controller
     public function index()
     {
         $data['patients'] = Patient::all();
+        $data['hospitals'] = Hospital::all();
         return view('patient.index', $data);
+    }
+
+    public function filter(Request $request)
+    {
+        $query = Patient::with('hospital');
+
+        if ($request->has('hospital_id') && $request->hospital_id != '') {
+            $query->where('hospital_id', $request->hospital_id);
+        }
+
+        return response()->json($query->get());
     }
 
     /**
@@ -63,6 +75,7 @@ class PatientController extends Controller
     public function destroy(Patient $patient)
     {
         $patient->delete();
-        return redirect()->back()->with('success', 'Delete berhasil');
+        return response()->json(['success' => 'Delete berhasil']);
     }
+
 }
